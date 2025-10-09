@@ -15,3 +15,17 @@ class Recipient(models.Model):
 
     def __str__(self):
         return f'Почта: {self.email}, имя: {self.full_name}'
+
+
+class Message(models.Model):
+    subject = models.CharField(
+        max_length=100, verbose_name="Тема письма", help_text="Укажите тему письма", default='Без названия'
+    )
+    body = models.TextField(verbose_name="Тема письма", help_text="Укажите тему письма")
+
+    class Meta:
+        verbose_name = "Сообщение"
+        verbose_name_plural = "Сообщения"
+
+    def __str__(self):
+        return self.subject
