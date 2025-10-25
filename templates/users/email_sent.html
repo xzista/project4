@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Подтверждение email{% endblock %}
+
+{% block content %}
+<div class="col-md-6 offset-md-3 mt-5 text-center">
+    <h2 class="mb-4"><i class="bi bi-envelope-check"></i> Подтвердите email</h2>
+    <p>Письмо с подтверждением отправлено на <strong>{{ email }}</strong>.</p>
+    <p>Проверьте почту и перейдите по ссылке для активации аккаунта.</p>
+    <a href="{% url 'users:login' %}" class="btn btn-primary mt-3">На страницу входа</a>
+</div>
+{% endblock %}

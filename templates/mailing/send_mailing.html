@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Отправка рассылки{% endblock %}
+{% block content %}
+<h2>Отправка рассылки №{{ mailing.id }}</h2>
+<p><strong>Тема:</strong> {{ mailing.message.subject }}</p>
+<p><strong>Статус:</strong> {{ mailing.status }}</p>
+
+{% if message %}
+  <div class="alert alert-info">{{ message }}</div>
+{% endif %}
+
+{% if successful_sends is not None %}
+  <div class="alert alert-success">Успешных отправок: {{ successful_sends }}</div>
+{% endif %}
+{% if failed_sends is not None %}
+  <div class="alert alert-danger">Неуспешных отправок: {{ failed_sends }}</div>
+{% endif %}
+
+<a href="{% url 'emailing:mailing_list' %}" class="btn btn-secondary">Назад</a>
+{% endblock %}
