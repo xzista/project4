@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.core.mail import send_mail
 from django.utils import timezone
+
 from mailings.models import Mailing, MailingAttempt
 
 
@@ -19,7 +20,9 @@ def send_mailing(mailing):
             send_mail(
                 subject=mailing.message.subject,
                 message=mailing.message.body,
-                from_email=getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@example.com'),
+                from_email=getattr(
+                    settings, "DEFAULT_FROM_EMAIL", "noreply@example.com"
+                ),
                 recipient_list=[recipient.email],
                 fail_silently=False,
             )
@@ -28,7 +31,7 @@ def send_mailing(mailing):
                 mailing=mailing,
                 recipient=recipient,
                 status=MailingAttempt.STATUS_SUCCESS,
-                server_response='Сообщение успешно доставлено'
+                server_response="Сообщение успешно доставлено",
             )
             successful_sends += 1
 
@@ -37,7 +40,7 @@ def send_mailing(mailing):
                 mailing=mailing,
                 recipient=recipient,
                 status=MailingAttempt.STATUS_FAILED,
-                server_response=str(e)
+                server_response=str(e),
             )
             failed_sends += 1
 
@@ -51,9 +54,7 @@ def send_scheduled_mailings():
     """
     now = timezone.now()
     active_mailings = Mailing.objects.filter(
-        status=Mailing.STATUS_STARTED,
-        first_sent__lte=now,
-        end_sent__gte=now
+        status=Mailing.STATUS_STARTED, first_sent__lte=now, end_sent__gte=now
     )
 
     total_successful = 0
@@ -66,6 +67,6 @@ def send_scheduled_mailings():
 
         if mailing.end_sent < timezone.now():
             mailing.status = Mailing.STATUS_COMPLETED
-            mailing.save(update_fields=['status'])
+            mailing.save(update_fields=["status"])
 
     return total_successful, total_failed
