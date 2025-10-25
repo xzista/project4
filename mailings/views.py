@@ -1,4 +1,6 @@
 from django.utils import timezone
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import cache_control
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView, TemplateView
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -8,6 +10,7 @@ from .models import Mailing, Recipient, Message, MailingAttempt
 from .services import send_mailing
 
 
+@method_decorator(cache_control(public=True, max_age=60), name='dispatch')
 class HomePageView(TemplateView):
     template_name = 'home.html'
 
