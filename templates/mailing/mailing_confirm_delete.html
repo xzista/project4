@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Удаление рассылки{% endblock %}
+
+{% block content %}
+{# Берём либо mailing, либо object в m #}
+{% if mailing %}
+  {% with mailing as m %}
+{% else %}
+  {% with object as m %}
+{% endif %}
+
+<div class="card shadow-sm">
+  <div class="card-header bg-danger text-white">
+    <h5 class="mb-0"><i class="bi bi-trash"></i> Удалить рассылку</h5>
+  </div>
+  <div class="card-body">
+    <p>Вы действительно хотите удалить рассылку <strong>№{{ m.id }}</strong> с темой <strong>{{ m.message.subject }}</strong>?</p>
+    <p class="text-muted">Это действие необратимо: будут удалены все связанные попытки отправки.</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">
+        <i class="bi bi-check2-circle"></i> Да, удалить
+      </button>
+      <a href="{% url 'emailing:mailing_detail' m.pk %}" class="btn btn-secondary">Отмена</a>
+    </form>
+  </div>
+</div>
+
+{% endwith %}
+{% endblock %}

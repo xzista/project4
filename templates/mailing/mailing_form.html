@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}
+  {% if object %}Редактировать рассылку{% else %}Создать рассылку{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mb-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">
+      <i class="bi bi-envelope-plus"></i>
+      {% if object %}Редактирование рассылки #{{ object.id }}{% else %}Новая рассылка{% endif %}
+    </h5>
+  </div>
+
+  <div class="card-body">
+    <form method="post">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-3">
+            {{ form.first_sent.label_tag }}
+            {{ form.first_sent }}
+            {% if form.first_sent.help_text %}<small class="form-text text-muted">{{ form.first_sent.help_text }}</small>{% endif %}
+            {% for err in form.first_sent.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+
+          <div class="mb-3">
+            {{ form.end_sent.label_tag }}
+            {{ form.end_sent }}
+            {% if form.end_sent.help_text %}<small class="form-text text-muted">{{ form.end_sent.help_text }}</small>{% endif %}
+            {% for err in form.end_sent.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+
+          <div class="mb-3">
+            {{ form.message.label_tag }}
+            {{ form.message }}
+            {% for err in form.message.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            {{ form.recipients.label_tag }}
+            {{ form.recipients }}
+            <small class="form-text text-muted">Выберите получателей (Ctrl/Cmd+клик для множественного выбора).</small>
+            {% for err in form.recipients.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          </div>
+
+          <!-- Статус/Владелец показывать при редактировании -->
+          {% if object %}
+            <div class="mb-3">
+              <label class="form-label">Текущий статус</label>
+              <div><strong>{{ object.status }}</strong></div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Владелец</label>
+              <div>{{ object.owner.email }}</div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success">
+          <i class="bi bi-save"></i> Сохранить
+        </button>
+        <a href="{% url 'emailing:mailing_list' %}" class="btn btn-secondary">Отмена</a>
+        {% if object and user.is_staff or object.owner == user %}
+          <a href="{% url 'emailing:mailing_send' object.pk %}" class="btn btn-primary ms-auto">
+            <i class="bi bi-send"></i> Отправить сейчас
+          </a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
