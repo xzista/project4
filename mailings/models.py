@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
@@ -9,6 +10,12 @@ class Recipient(models.Model):
     )
     comment = models.TextField(
         verbose_name="Комментарий", blank=True, null=True, help_text="Введите комментарий"
+    )
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='recipients',
+        verbose_name='Владелец'
     )
 
     class Meta:
@@ -109,6 +116,12 @@ class Mailing(models.Model):
     recipients = models.ManyToManyField(
         Recipient,
         verbose_name="Получатели"
+    )
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='mailings',
+        verbose_name='Владелец'
     )
 
     class Meta:
