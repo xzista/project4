@@ -15,7 +15,8 @@ class Recipient(models.Model):
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name='recipients',
-        verbose_name='Владелец'
+        verbose_name='Владелец',
+        default=1
     )
 
     class Meta:
@@ -121,7 +122,8 @@ class Mailing(models.Model):
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name='mailings',
-        verbose_name='Владелец'
+        verbose_name='Владелец',
+        default=1
     )
 
     class Meta:
