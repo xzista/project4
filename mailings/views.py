@@ -150,6 +150,12 @@ class RecipientListView(LoginRequiredMixin, ListView):
         return qs.filter(owner=self.request.user).order_by("email")
 
 
+class RecipientDetailView(LoginRequiredMixin, DetailView):
+    model = Recipient
+    template_name = "recipient_detail.html"
+    context_object_name = "recipient"
+
+
 class RecipientCreateView(LoginRequiredMixin, CreateView):
     model = Recipient
     form_class = RecipientForm

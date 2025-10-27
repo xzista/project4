@@ -19,6 +19,7 @@ from mailings.views import (
     RecipientListView,
     RecipientUpdateView,
     SendMailingView,
+    RecipientDetailView,
 )
 
 app_name = MailingsConfig.name
@@ -43,6 +44,9 @@ urlpatterns = [
     path("mailings/<int:pk>/send/", SendMailingView.as_view(), name="mailing_send"),
     # Клиенты
     path("recipients/", RecipientListView.as_view(), name="recipient_list"),
+    path(
+        "recipients/<int:pk>/", RecipientDetailView.as_view(), name="recipient_detail"
+    ),
     path("recipients/create/", RecipientCreateView.as_view(), name="recipient_create"),
     path(
         "recipients/<int:pk>/update/",
