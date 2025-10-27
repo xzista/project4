@@ -1,0 +1,123 @@
+[
+    {
+        "model": "auth.user",
+        "pk": 1,
+        "fields": {
+            "username": "user1",
+            "email": "user1@example.com",
+            "password": "pbkdf2_sha256$260000$examplehash$examplehashvalue",
+            "is_staff": false,
+            "is_superuser": false
+        }
+    },
+    {
+        "model": "auth.user",
+        "pk": 2,
+        "fields": {
+            "username": "manager1",
+            "email": "manager1@example.com",
+            "password": "pbkdf2_sha256$260000$examplehash$examplehashvalue",
+            "is_staff": true,
+            "is_superuser": false
+        }
+    },
+    {
+        "model": "mailings.recipient",
+        "pk": 1,
+        "fields": {
+            "email": "client1@example.com",
+            "full_name": "Иван Иванов",
+            "comment": "VIP клиент",
+            "owner": 1
+        }
+    },
+    {
+        "model": "mailings.recipient",
+        "pk": 2,
+        "fields": {
+            "email": "client2@example.com",
+            "full_name": "Петр Петров",
+            "comment": "",
+            "owner": 1
+        }
+    },
+    {
+        "model": "mailings.recipient",
+        "pk": 3,
+        "fields": {
+            "email": "client3@example.com",
+            "full_name": "Мария Сидорова",
+            "comment": "Новый клиент",
+            "owner": 2
+        }
+    },
+    {
+        "model": "mailings.message",
+        "pk": 1,
+        "fields": {
+            "subject": "Добро пожаловать!",
+            "body": "Здравствуйте! Спасибо за регистрацию.",
+            "owner": 1
+        }
+    },
+    {
+        "model": "mailings.message",
+        "pk": 2,
+        "fields": {
+            "subject": "Специальное предложение",
+            "body": "Только сегодня скидка 50% на все услуги!",
+            "owner": 1
+        }
+    },
+    {
+        "model": "mailings.mailing",
+        "pk": 1,
+        "fields": {
+            "first_sent": "2025-10-25T10:00:00Z",
+            "end_sent": "2025-10-25T18:00:00Z",
+            "status": "Создана",
+            "message": 1,
+            "owner": 1,
+            "recipients": [
+                1,
+                2
+            ]
+        }
+    },
+    {
+        "model": "mailings.mailing",
+        "pk": 2,
+        "fields": {
+            "first_sent": "2025-10-26T09:00:00Z",
+            "end_sent": "2025-10-26T17:00:00Z",
+            "status": "Запущена",
+            "message": 2,
+            "owner": 1,
+            "recipients": [
+                1
+            ]
+        }
+    },
+    {
+        "model": "mailings.mailingattempt",
+        "pk": 1,
+        "fields": {
+            "attempt_time": "2025-10-25T10:05:00Z",
+            "status": "Успешно",
+            "server_response": "250 OK",
+            "mailing": 2,
+            "recipient": 1
+        }
+    },
+    {
+        "model": "mailings.mailingattempt",
+        "pk": 2,
+        "fields": {
+            "attempt_time": "2025-10-25T10:06:00Z",
+            "status": "Не успешно",
+            "server_response": "550 Mailbox unavailable",
+            "mailing": 2,
+            "recipient": 2
+        }
+    }
+]

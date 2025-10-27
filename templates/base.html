@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Сервис управления рассылками{% endblock %}</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <style>
+        .navbar-brand {
+            font-weight: 600;
+        }
+        .stat-card {
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .sidebar {
+            min-height: calc(100vh - 56px);
+            background-color: #f8f9fa;
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+<!-- Навигационная панель -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'emailing:home' %}">
+            <i class="bi bi-envelope-check"></i> EmailManager
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'emailing:home' %}">
+                        <i class="bi bi-house"></i> Главная
+                    </a>
+                </li>
+
+                {% if user.is_authenticated %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-send"></i> Рассылки
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'emailing:mailing_list' %}">Все рассылки</a></li>
+                        <li><a class="dropdown-item" href="{% url 'emailing:mailing_create' %}">Создать рассылку</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'emailing:recipient_list' %}">
+                        <i class="bi bi-people"></i> Клиенты
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'emailing:message_list' %}">
+                        <i class="bi bi-chat-text"></i> Сообщения
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'emailing:attempt_list' %}">
+                        <i class="bi bi-clock-history"></i> Попытки отправки
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+
+            <div class="navbar-nav">
+                {% if user.is_authenticated %}
+                <span class="navbar-text me-3">
+            <i class="bi bi-person"></i> {{ user.email }}
+        </span>
+                <form method="post" action="{% url 'users:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-link nav-link">
+                        <i class="bi bi-box-arrow-right"></i> Выйти
+                    </button>
+                </form>
+                {% else %}
+                <a class="nav-link" href="{% url 'users:login' %}">
+                    <i class="bi bi-box-arrow-in-right"></i> Вход
+                </a>
+                <a class="nav-link" href="{% url 'users:register' %}">
+                    <i class="bi bi-person-plus"></i> Регистрация
+                </a>
+                {% endif %}
+            </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Боковая панель (опционально) -->
+            {% block sidebar %}
+            <div class="col-md-2 d-none d-md-block sidebar">
+                <div class="p-3">
+                    <h6 class="text-uppercase text-muted">Быстрый доступ</h6>
+                    <ul class="nav nav-pills flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'emailing:mailing_create' %}">
+                                <i class="bi bi-plus-circle"></i> Новая рассылка
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'emailing:recipient_create' %}">
+                                <i class="bi bi-person-plus"></i> Добавить клиента
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'emailing:message_create' %}">
+                                <i class="bi bi-file-earmark-plus"></i> Новое сообщение
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            {% endblock %}
+
+            <!-- Основной контент -->
+            <main class="col-md-10 ms-sm-auto col-lg-10 px-md-4">
+                <div class="pt-3">
+                    {% if messages %}
+                    <div class="messages">
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    {% block content %}
+                    {% endblock %}
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

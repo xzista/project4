@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block title %}Детали рассылки{% endblock %}
+
+{% block content %}
+{# Универсально получаем объект: либо mailing (context_object_name), либо object #}
+{% if mailing %}
+  {% with mailing as m %}
+{% else %}
+  {% with object as m %}
+{% endif %}
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">
+      <i class="bi bi-envelope-open"></i> Рассылка №{{ m.id }}
+    </h5>
+    <div>
+      {% if user.is_staff or m.owner == user %}
+        <a class="btn btn-sm btn-outline-warning" href="{% url 'emailing:mailing_update' m.pk %}">
+          <i class="bi bi-pencil"></i> Редактировать
+        </a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'emailing:mailing_delete' m.pk %}">
+          <i class="bi bi-trash"></i> Удалить
+        </a>
+        <a class="btn btn-sm btn-outline-success" href="{% url 'emailing:mailing_send' m.pk %}">
+          <i class="bi bi-send"></i> Отправить сейчас
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <p class="mb-1 text-muted">Статус</p>
+        <h6>
+          {% if m.status == 'Создана' %}
+            <span class="badge bg-secondary">{{ m.status }}</span>
+          {% elif m.status == 'Запущена' %}
+            <span class="badge bg-success">{{ m.status }}</span>
+          {% else %}
+            <span class="badge bg-dark">{{ m.status }}</span>
+          {% endif %}
+        </h6>
+      </div>
+
+      <div class="col-md-4">
+        <p class="mb-1 text-muted">Период отправки</p>
+        <div>{{ m.first_sent }} — {{ m.end_sent }}</div>
+      </div>
+
+      <div class="col-md-4">
+        <p class="mb-1 text-muted">Владелец</p>
+        <div>{{ m.owner.email }}</div>
+      </div>
+    </div>
+
+    <hr>
+
+    <h6 class="mb-2"><i class="bi bi-chat-left-text"></i> Шаблон сообщения</h6>
+    <div class="mb-3">
+      <strong>{{ m.message.subject }}</strong>
+      <div class="mt-2 p-3 border rounded bg-light">{{ m.message.body|linebreaks }}</div>
+    </div>
+
+    <h6 class="mb-2"><i class="bi bi-people"></i> Получатели ({{ m.recipients.count }})</h6>
+    <div class="mb-3">
+      <ul class="list-group">
+        {% for r in m.recipients.all %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <strong>{{ r.email }}</strong><br>
+              <small class="text-muted">{{ r.full_name }}</small>
+            </div>
+            <div class="text-muted small">{{ r.comment|default:"—" }}</div>
+          </li>
+        {% empty %}
+          <li class="list-group-item text-muted">Нет получателей</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <h6 class="mb-2"><i class="bi bi-graph-up"></i> Статистика отправок</h6>
+    <div class="row">
+      <div class="col-sm-4 mb-2">
+        <div class="card p-2">
+          <div class="h5 mb-0">{{ m.get_total_attempts_count }}</div>
+          <div class="text-muted small">Всего попыток</div>
+        </div>
+      </div>
+      <div class="col-sm-4 mb-2">
+        <div class="card p-2">
+          <div class="h5 mb-0 text-success">{{ m.get_successful_attempts_count }}</div>
+          <div class="text-muted small">Успешно</div>
+        </div>
+      </div>
+      <div class="col-sm-4 mb-2">
+        <div class="card p-2">
+          <div class="h5 mb-0 text-danger">{{ m.get_failed_attempts_count }}</div>
+          <div class="text-muted small">Неуспешно</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <a href="{% url 'emailing:mailing_list' %}" class="btn btn-secondary">Назад к списку</a>
+      {% if user.is_staff or m.owner == user %}
+        <a href="{% url 'emailing:mailing_update' m.pk %}" class="btn btn-warning">Редактировать</a>
+        <a href="{% url 'emailing:mailing_delete' m.pk %}" class="btn btn-danger">Удалить</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endwith %}
+{% endblock %}
